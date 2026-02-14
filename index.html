@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>GOON</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  font-family: -apple-system, BlinkMacSystemFont;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100vh;
+}
+
+#counter {
+  margin-top: 50px;
+  font-size: 90px;
+  color: red;
+  font-weight: bold;
+}
+
+.image-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+img {
+  max-width: 85%;
+  max-height: 60vh;
+  border-radius: 20px;
+}
+
+.splash {
+  position: absolute;
+  font-size: 120px;
+  animation: splashAnim 0.8s ease forwards;
+}
+
+@keyframes splashAnim {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+#goonBtn {
+  margin-bottom: 60px;
+  padding: 35px 110px;
+  font-size: 40px;
+  border-radius: 60px;
+  border: none;
+  background: red;
+  color: white;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+#bossScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#bossText {
+  font-size: 70px;
+  color: red;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div id="counter">0</div>
+
+<div class="image-container">
+  <img src="https://i.postimg.cc/NMWx4NNw/IMG-7161.jpg">
+</div>
+
+<button id="goonBtn">GOON</button>
+
+<div id="bossScreen">
+  <div id="bossText">GOON BOSS</div>
+</div>
+
+<script>
+let count = 0;
+
+const counter = document.getElementById("counter");
+const button = document.getElementById("goonBtn");
+const container = document.querySelector(".image-container");
+const bossScreen = document.getElementById("bossScreen");
+
+button.addEventListener("click", () => {
+  if (count >= 10) return;
+
+  count++;
+  counter.innerText = count;
+
+  for (let i = 0; i < 3; i++) {
+    const splash = document.createElement("div");
+    splash.innerText = "💦";
+    splash.className = "splash";
+    splash.style.left = Math.random() * 70 + "%";
+    splash.style.top = Math.random() * 60 + "%";
+    container.appendChild(splash);
+    setTimeout(() => splash.remove(), 800);
+  }
+
+  if (count === 10) {
+    setTimeout(() => {
+      bossScreen.style.display = "flex";
+    }, 500);
+  }
+});
+</script>
+
+</body>
+</html>
